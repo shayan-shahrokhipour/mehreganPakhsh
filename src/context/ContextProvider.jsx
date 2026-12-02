@@ -120,10 +120,17 @@ const ContextProvider = ({ children, descriptions, descriptionHandler }) => {
 
   useEffect(()=>{
      const getcarsModel = async () =>{
-       const response = await cars.get("/api/catalog/cars/")
+       try {
+        const response = await cars.get("/api/catalog/cars/")
       
        setGetModel(response.data)
         
+       } catch (error) {
+        setError("دریافت مدل های خودرو با مشکل مواجه شد")
+          console.log(error.response?.data);
+
+        
+       }
      } 
      getcarsModel()
    },[])
