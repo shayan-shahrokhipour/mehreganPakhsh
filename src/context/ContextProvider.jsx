@@ -127,7 +127,6 @@ const ContextProvider = ({ children, descriptions, descriptionHandler }) => {
         
        } catch (error) {
         setError("دریافت مدل های خودرو با مشکل مواجه شد")
-          console.log(error.response?.data);
 
         
        }
