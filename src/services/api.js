@@ -3,6 +3,14 @@ import axios from "axios";
 const api = axios.create({ baseURL: "https://api.mehreganpakhshpart.ir" });
 const cartApi = axios.create({baseURL:"https://api.mehreganpakhshpart.ir"});
 const slug = axios.create({ baseURL: "https://api.mehreganpakhshpart.ir" })
+const cars = axios.create({baseURL:"https://api.mehreganpakhshpart.ir"})
+
+//api for carsModel search
+cars.interceptors.request.use((models)=>{
+    
+   return models
+   
+})
 
 //basketApi
 cartApi.interceptors.request.use((config)=>{
@@ -109,4 +117,4 @@ api.interceptors.response.use(
 
 
 
-export {api,cartApi,slug}
+export {api,cartApi,slug,cars}

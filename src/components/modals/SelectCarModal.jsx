@@ -4,8 +4,12 @@ import styles from "../modals/modals.module.css";
 import { IoClose } from "react-icons/io5";
 import { ProductContext } from "../../context/ContextProvider";
 const SelectCarModal = ({ state, modalHandeler }) => {
+
+  
+
   //Context
-   const {products,Model,setModel,filterInfo,setFilterInfo,value}=useContext(ProductContext)
+   const {products,Model,setModel,setFilterInfo,getModel}=useContext(ProductContext)
+   
    //functions
      const chooseModel=(event)=>{
    
@@ -53,15 +57,7 @@ const SelectCarModal = ({ state, modalHandeler }) => {
           </div>
           <div className={styles.optionHolder}>
             <select id="cars" name="cars" value={Model} onChange={chooseModel}>
-            <option value="همه">همه</option>
-            <option value="206">206</option>
-            <option value="405">405</option>
-            <option value="سمند">سمند</option>
-            <option value="پارس">پژو پارس</option>
-            <option value="تندر90">تندر90</option>
-            <option value="RD">RD-ROA</option>
-            <option value="پراید">پراید</option>
-              <option value="تیبا">تیبا</option>
+              {getModel.map(item => <option key={item.id} value={item.name}>{item.name}</option>)}
           </select>
           </div>
           <button onClick={showInformation} className={styles.signIn}>کلیک کنید !</button>

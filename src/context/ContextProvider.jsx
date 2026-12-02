@@ -2,7 +2,7 @@ import axios from "axios";
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { slug } from "../services/api";
-
+import {cars} from "../services/api"
 //--------//
 //context//
 //------//
@@ -36,6 +36,8 @@ export const ProductContext = createContext();
 
 //Product Context
 const ContextProvider = ({ children, descriptions, descriptionHandler }) => {
+  
+  
     const [currentpage , setCurrentpage]=useState(1)
    
   //-----------------------//
@@ -48,6 +50,7 @@ const ContextProvider = ({ children, descriptions, descriptionHandler }) => {
   //-------------------//
   const [products, setProducts] = useState([]);
   const [Model, setModel] = useState("همه");
+  const [getModel, setGetModel]=useState([])
   const [filterInfo, setFilterInfo] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -115,6 +118,16 @@ const ContextProvider = ({ children, descriptions, descriptionHandler }) => {
     productdata();
   }, [currentpage]);
 
+  useEffect(()=>{
+     const getcarsModel = async () =>{
+       const response = await cars.get("/api/catalog/cars/")
+      
+       setGetModel(response.data)
+        
+     } 
+     getcarsModel()
+   },[])
+   
   
 
   //slug
@@ -182,7 +195,7 @@ const ContextProvider = ({ children, descriptions, descriptionHandler }) => {
           descriptions,
           saveOrders,
           setSaveOrders,
-         next ,currentpage,setCurrentpage,getSlug
+         next ,currentpage,setCurrentpage,getSlug,getModel
         }}
       >
         {children}
