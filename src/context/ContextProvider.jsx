@@ -49,7 +49,7 @@ const ContextProvider = ({ children, descriptions, descriptionHandler }) => {
   //states for car model//
   //-------------------//
   const [products, setProducts] = useState([]);
-  const [Model, setModel] = useState("همه");
+  const [Model, setModel] = useState("همه خودرو ها");
   const [getModel, setGetModel]=useState([])
   const [filterInfo, setFilterInfo] = useState([]);
   const [error, setError] = useState(null);
