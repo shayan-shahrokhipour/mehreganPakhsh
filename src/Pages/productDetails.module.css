@@ -237,11 +237,12 @@
 
 .styleForBackground{
     width: 30%;
-    height: 50px;
+    height:auto;
     background-color: var(--keys);
         border-radius: 5px;
         display: flex;
         flex-direction: column;
+        justify-content: space-between;
         padding-right: 15px;        
 
  }

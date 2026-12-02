@@ -138,11 +138,11 @@ const ProductDetails = () => {
       )}
       <hr className={styles.middleBorder} />
       <section className={`${styles.sameStyleAbout} ${styles.aboutMehregan}`}>
-        <h3>چرا محصولات هیدرولیک مهرگان پخش ؟</h3>
+        <h3>چرا محصولات مهرگان پخش ؟</h3>
         <div className={styles.reasonHolder}>
           <div className={`${styles.styleForBackground} ${styles.firstReason}`}>
-            <p>شلنگ های فشار قوی همراه با فشار شکن</p>
-            <p>شلنگ های فشار قوی مهرگان پخش کامل هستند </p>
+            <p>به خاطر کیفیت محصولات و برند مهرگان پخش </p>
+            <p>قیمت گزاری مناسب و منصفانه مجموعه مهرگان پخش</p>
           </div>
           <div
             className={`${styles.styleForBackground} ${styles.secondReason}`}
@@ -152,7 +152,7 @@ const ProductDetails = () => {
           </div>
           <div className={`${styles.styleForBackground} ${styles.thirdReason}`}>
             <p>پس گرفتن مرجوعی ها</p>
-            <p>اگر جنس ما باشه و ایراد از شلنگ باشه مرجوعی جنس برای ماست !</p>
+            <p> در صورت اثبات این که اجناس متعلق به مهرگان پخش هست و شرایط مرجوع رو داره پس گرفته میشه  </p>
           </div>
         </div>
         <div className={styles.warningHolder}>
