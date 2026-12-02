@@ -19,7 +19,7 @@ const SelectCarModal = ({ state, modalHandeler }) => {
   }
 
  const showInformation=()=>{
-      if(Model==="همه"){
+      if(Model==="همه خودرو ها"){
          
                   setFilterInfo(products)
 
