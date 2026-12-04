@@ -160,13 +160,11 @@ const ProductDetails = () => {
             <div className={styles.lightBackgrounding}>
               <p>
                 <IoIosWarning className={styles.warningIcon} />
-                اشتباه در <span className={styles.warningParagraph}>
-                  بستن
-                </span>{" "}
-                شلنگ هیدرولیک و{" "}
-                <span className={styles.warningParagraph}>آب بندی</span> میتواند
-                باعث خورده شدن اورینگ های دو سر شلنگ , نشت روغن و آسیب به پمپ
-                هیدرولیک شود{" "}
+               برای اطمینان بیشتر از خرید خودتون لطفا <span className={styles.warningParagraph}>
+               دقت </span>{" "}
+               لازم را به خرج داده و{" "}
+                <span className={styles.warningParagraph}>ضمانت </span> 
+               کالا ها را بررسی کنید ! برخی اجناس فاقد ضمانت هستند !{" "}
               </p>
             </div>
           </div>

@@ -6,7 +6,7 @@ import { BuyContext } from '../context/CartContext'
 import { v4 as uuidv4 } from 'uuid';
 import { AutContext } from '../context/AuthProvider';
 import { OrderContext } from '../context/OrderProvider';
-
+import { ChangeToEnglish } from '../utils/convertToEnglish';
 const Information = ({getInfo,setGetInfo}) => {
 
   //useRef
@@ -29,8 +29,10 @@ const Information = ({getInfo,setGetInfo}) => {
    //navigate
    const navigate = useNavigate()
 
+   
+
    const getValue=(event)=>{
-    const val = event.target.value;
+    const val = ChangeToEnglish(event.target.value);
     const name = event.target.name;
     
     setGetInfo(item=> ({...item,[name]:val}))
@@ -105,7 +107,7 @@ busy.current=false
        <div className={styles.customerInfo}>
              <input type="text" placeholder='نام  ' name='name' value={name}  onChange={getValue}/>
         <input type="text" placeholder=' نام خانوادگی' name='family' value={family}  onChange={getValue}/>
-        <input type="tel" placeholder='تلفن' name='mobile' value={mobile}  onChange={getValue}/>
+        <input type="tel" placeholder='شماره همراه' name='mobile' value={mobile}  onChange={getValue}/>
         <input type="text" placeholder='استان' name='province' value={province} onChange={getValue}/>
           <input type="text" placeholder='شهر' name='city' value={city}  onChange={getValue}/>
         <input className={styles.addressInp} type="text" placeholder='آدرس' name='address' value={address} onChange={getValue}/>

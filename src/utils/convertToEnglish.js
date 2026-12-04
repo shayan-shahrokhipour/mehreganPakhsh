@@ -1,0 +1,12 @@
+//change To English
+
+   const ChangeToEnglish = (value)=>{
+       return value.replace(
+    /[\u0660-\u0669\u06f0-\u06f9]/g,
+    function(a) {
+      return a.charCodeAt(0) & 15;
+    }
+    );
+   }
+   
+   export {ChangeToEnglish}

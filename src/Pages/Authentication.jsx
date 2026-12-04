@@ -4,7 +4,7 @@ import { BuyContext } from '../context/CartContext'
 import { AutContext } from '../context/AuthProvider'
 import {  useNavigate , useLocation } from 'react-router-dom'
 import { OrderContext } from '../context/OrderProvider'
-
+import { ChangeToEnglish } from '../utils/convertToEnglish'
 
 
 const getOrderErrorMessage = (error) => {
@@ -104,7 +104,7 @@ setAcceptDisabled(false)
     }
     
     const inputHandler =(e)=>{
-      setCode(e.target.value)
+      setCode(ChangeToEnglish(e.target.value))
     }
 
   return (
