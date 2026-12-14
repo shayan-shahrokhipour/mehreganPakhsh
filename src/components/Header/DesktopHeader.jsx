@@ -16,7 +16,7 @@ import {BuyContext} from '../../context/CartContext'
 import { Link } from 'react-router-dom';
 const DesktopHeader = ({drawerHandeler,state,modalHandeler,onmouseEnter,onmouseLeave}) => {
       //Context
-         const {Model,value,search,getValue}=useContext(ProductContext)
+         const {Model,value,getValue,globalsearch,handleKey}=useContext(ProductContext)
           const {selectedItems}=useContext(BuyContext)
           
          
@@ -33,8 +33,8 @@ const DesktopHeader = ({drawerHandeler,state,modalHandeler,onmouseEnter,onmouseL
             <span className={styles.car}>{Model}</span>
         </div>
         <div className={styles.inputHolder}>
-          <input value={value} onChange={getValue} type="text" className={styles.searchInput} placeholder="جست و جو در مهرگان پخش ..."/>
-          <button onClick={search} className={styles.searchButton}>
+          <input value={value} onChange={getValue} onKeyDown={handleKey} type="text" className={styles.searchInput} placeholder="جست و جو در مهرگان پخش ..."/>
+          <button onClick={globalsearch}  className={styles.searchButton}>
             <IoIosSearch className={styles.searchIcon}/>
           </button>
         </div>

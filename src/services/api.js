@@ -3,7 +3,12 @@ import axios from "axios";
 const api = axios.create({ baseURL: "https://api.mehreganpakhshpart.ir" });
 const cartApi = axios.create({baseURL:"https://api.mehreganpakhshpart.ir"});
 const slug = axios.create({ baseURL: "https://api.mehreganpakhshpart.ir" })
-const cars = axios.create({baseURL:"https://api.mehreganpakhshpart.ir"})
+const cars = axios.create({baseURL:"https://api.mehreganpakhshpart.ir"});
+const searchandpagination = axios.create({baseURL:"https://api.mehreganpakhshpart.ir"})
+
+//globalSearch
+searchandpagination.interceptors.request.use((global)=>{return global})
+
 
 //api for carsModel search
 cars.interceptors.request.use((models)=>{
@@ -117,4 +122,4 @@ api.interceptors.response.use(
 
 
 
-export {api,cartApi,slug,cars}
+export {api,cartApi,slug,cars,searchandpagination}

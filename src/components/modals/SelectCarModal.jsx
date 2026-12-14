@@ -8,7 +8,7 @@ const SelectCarModal = ({ state, modalHandeler }) => {
   
 
   //Context
-   const {products,Model,setModel,setFilterInfo,getModel}=useContext(ProductContext)
+   const {products,Model,setModel,setFilterInfo,getModel,setError}=useContext(ProductContext)
    
    //functions
      const chooseModel=(event)=>{
@@ -18,17 +18,27 @@ const SelectCarModal = ({ state, modalHandeler }) => {
       
   }
 
+
  const showInformation=()=>{
+    let filteredProducts =[]
+
       if(Model==="همه خودرو ها"){
-         
+          filteredProducts=products
                   setFilterInfo(products)
 
         
       }else{
-         setFilterInfo(products.filter(item=> item.cars.includes(Model)))
-
+      filteredProducts = products.filter(item=> item.cars.includes(Model))
+         setFilterInfo(filteredProducts)
       }
 
+       
+           
+      if(filteredProducts.length===0){
+        setError("محصولات موردنیاز شما یافت نشد در صفحات بعد هم تلاش کنید")
+      }else{
+        setError(null)
+      }
       
      modalHandeler()
 
